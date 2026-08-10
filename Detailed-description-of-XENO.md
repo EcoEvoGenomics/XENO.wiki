@@ -191,7 +191,7 @@ This part of the pipeline produces the following outputs:
 - Per-chromosome filtered variant VCF plus one for scaffolds
 - Concatenated filtered variant vcf (optional)
 - CSI index for any vcf produced
-- a tsv file summarising the filters applied 
+- A text file with the applied filters
 
 ## Step 4: Variant phasing
 

@@ -1,1 +1,1 @@
-Welcome to the XENO wiki!
+The XENO Wiki contains a detailed description of XENO, as well as in-depth guides to the quality control report and for in-house users.

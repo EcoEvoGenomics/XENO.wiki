@@ -1,1 +1,1 @@
-The XENO Wiki contains a detailed description of XENO, as well as in-depth guides to the quality control report and for in-house users.
+The XENO Wiki contains a [detailed description of XENO](https://github.com/EcoEvoGenomics/XENO/wiki/Detailed-description-of-XENO), as well as in-depth guides to the quality control report and for in-house users.

@@ -25,4 +25,16 @@ conda activate /cluster/projects/nn10082k/conda_group/Nextflow25.04.6
 bash ./XENO
 ```
 
-_A guide for in-house users on the NRIS Saga HPC will follow here ..._
+### Ploidy file for the *Passer domesticus* reference genome
+```
+NC_087511.1	1	84808660	F	1
+NC_087512.1	1	84808660	F	1
+NC_025611.1	1	16802	F	1
+NC_025611.1	1	16802	M	1
+*	*	*	F	2
+*	*	*	M	2
+```
+Please note that the contig names here are the [original](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_036417665.1/) ones and you *must* change them - this is because you must also change the contig names in the reference genome to use XENO.
+
+---
+_An in-depth guide will follow later ..._

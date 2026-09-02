@@ -12,7 +12,7 @@ Nextflow is installed in our group's project directory, so you should not instal
 ```
 conda activate /cluster/projects/nn10082k/conda_group/Nextflow25.04.6
 ```
-Now you are ready to launch XENO. Navigate to the XENO directory if had not already, and run:
+Now you are ready to launch XENO. Navigate to the XENO directory if you had not already, and run:
 ```
 bash XENO
 ```

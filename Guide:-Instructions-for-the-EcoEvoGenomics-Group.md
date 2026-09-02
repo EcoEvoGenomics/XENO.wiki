@@ -27,8 +27,9 @@ bash ./XENO
 
 ### Ploidy file for the *Passer domesticus* reference genome
 ```
-NC_087511.1	1	84808660	F	1
+NC_087511.1	1	47418805	F	1
 NC_087512.1	1	84808660	F	1
+NC_087512.1	1	84808660	M	2
 NC_025611.1	1	16802	F	1
 NC_025611.1	1	16802	M	1
 *	*	*	F	2

@@ -1,4 +1,24 @@
-### Launch script for group members
+### Launching XENO on NRIS Saga
+After preparing your inputs and options, open a screen terminal:
+```
+screen
+```
+Then, load and activate Conda:
+```
+module load Miniconda3/22.11.1-1
+source ${EBROOTMINICONDA3}/bin/activate
+```
+Nextflow is installed in our group's project directory, so you should not install it with Conda yourself. Instead, activate the existing Conda environment:
+```
+conda activate /cluster/projects/nn10082k/conda_group/Nextflow25.04.6
+```
+Now you are ready to launch XENO. Navigate to the XENO directory if had not already, and run:
+```
+bash XENO
+```
+Please also refer to the main README.
+
+### Slurm script for group members
 ```sh
 #!/bin/bash
 

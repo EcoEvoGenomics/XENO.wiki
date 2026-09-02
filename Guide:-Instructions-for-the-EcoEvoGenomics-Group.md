@@ -19,6 +19,7 @@ bash XENO
 Please also refer to the main README.
 
 ### Slurm script for group members
+It is best to run XENO from a [screen](https://github.com/EcoEvoGenomics/XENO/wiki/Guide%3A-Instructions-for-the-EcoEvoGenomics-Group/_edit#launching-xeno-on-nris-saga). If nonetheless you must launch XENO via the Slurm job scheduler, you may use this script is a template:
 ```sh
 #!/bin/bash
 

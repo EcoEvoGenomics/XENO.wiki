@@ -4,7 +4,7 @@ Under the hood, XENO is two Nextflow workflows. The first handles read trimming 
 
 Reads from across lanes are grouped to their respective samples and mapped to the reference genome. By default, alignment is done with the GPU-accelerated implementation of `bwa mem` in [NVIDIA Clara Parabricks](https://docs.nvidia.com/clara/parabricks/latest/index.html). Parabricks makes for very high throughput alignment - provided you have ample access to suitable GPUs. If not, you may align with the original CPU-based implementation of `bwa mem` or its predecessor `bwa aln`. While `bwa aln` could be more suitable for very short reads, its output is not necessarily comparable to that of Parabricks' `bwa mem` implementation.
 
-After alignment, XENO generates statistics on mapping efficiency and depth of coverage for each sample, optionally filters mapped reads marked with flags (PCR and optical duplicates by default) and then repeats the quality assessment after filtering.
+After alignment, XENO generates statistics on mapping efficiency and depth of coverage for each sample, optionally filters mapped reads marked with flags (PCR and optical duplicates by default), and then repeats the quality assessment.
 
 ```mermaid
 flowchart TB

@@ -1,3 +1,3 @@
-XENO always outputs a [MultiQC](https://docs.seqera.io/multiqc) report, whether you run a single step (even none!) or all of them. The MultiQC report gives you an overview of the quality of reads, samples, mapping performance and variant calling. These statistics take some time to learn how to read but are well worth paying extra attention to in order to ensure the output is as intended.
+After each run, XENO outputs a [MultiQC](https://docs.seqera.io/multiqc) report. The MultiQC report collates information about reads quality, mapping performance, and variant calling. Understanding these statistics is imperative to ensure the output of XENO is meaningful.
 
 _A walkthrough of the MultiQC report will follow here later ..._

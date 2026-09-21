@@ -68,19 +68,11 @@ flowchart TB
    subgraph "Outputs"
    v20["Trimmed reads (R1/R2 per lane)"]
    v21["Read QC metrics (R1/R2 per lane)"]
-   v22["SAMPLE_ID.cram"]
-   v23["SAMPLE_ID.cram.crai"]
+   v22["SAMPLE.cram"]
+   v23["SAMPLE.cram.crai"]
    v24["Alignment QC metrics"]
    end
 ```
-
-This part of the pipeline produces the following outputs:
-
-- trimmed reads (per lane, not per sample)
-- Read QC metrics (per lane, not per sample)
-- Aligned cram file (`SAMPLE_ID.cram`)
-- Aligned cram file index (`SAMPLE_ID.cram.cai`)
-- Alignment QC statistics
 
 ## Variant calling
 
@@ -133,19 +125,15 @@ flowchart TB
    v23 --> v25
    v18 --> v27
    subgraph "Outputs"
-   v24["unfiltered_variants.vcf.gz"]
-   v25["unfiltered_variants.vcf.gz.csi"]
-   v26["unfiltered_variants.vchk"]
+   v24["variants.vcf.gz"]
+   v25["variants.vcf.gz.csi"]
+   v26["variants.vchk"]
    v27["chroms/"]
    end
 ```
 
-This part of the pipeline produces the following outputs:
-
-- Statistics on unfiltered variants
-- Per-chromosome unfiltered variant VCF plus unfiltered variant VCF for scaffolds
-- Concatenated unfiltered variant VCF (optional)
-- CSI index for any vcf produced. 
+## Software dependencies
+Please refer to the [README](https://github.com/EcoEvoGenomics/XENO#citing-third-party-software) for a maintained list of software dependencies.
 
 ## Compatible installation of Nextflow
 We have tested the following Conda environment with XENO:

@@ -19,7 +19,7 @@ bash XENO
 Please also refer to the main README.
 
 ### Slurm script for group members
-It is best to run XENO from a [screen](https://github.com/EcoEvoGenomics/XENO/wiki/Guide:-Instructions-for-the-EcoEvoGenomics-Group#launching-xeno-on-nris-saga). If nonetheless you must launch XENO via the Slurm job scheduler, you may use this script is a template:
+It is best to run XENO from a [screen](https://github.com/EcoEvoGenomics/XENO/wiki/Guide:-Instructions-for-the-EcoEvoGenomics-Group#launching-xeno-on-nris-saga). If nonetheless you must launch XENO via the Slurm job scheduler, you may use this script as a template:
 ```sh
 #!/bin/bash
 
@@ -58,6 +58,3 @@ NC_025611.1	1	16802	M	1
 *	*	*	M	2
 ```
 Please note that the contig names here are the [original](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_036417665.1/) ones and you *must* change them - this is because you must also change the contig names in the reference genome to use XENO.
-
----
-_An in-depth guide will follow later ..._

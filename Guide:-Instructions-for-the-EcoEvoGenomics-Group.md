@@ -16,7 +16,7 @@ Now you are ready to launch XENO. Navigate to the XENO directory if you had not 
 ```
 bash XENO
 ```
-Please also refer to the main README.
+Please also refer to the main [README](https://github.com/EcoEvoGenomics/XENO).
 
 ### Slurm script for group members
 It is best to run XENO from a [screen](https://github.com/EcoEvoGenomics/XENO/wiki/Guide:-Instructions-for-the-EcoEvoGenomics-Group#launching-xeno-on-nris-saga). If nonetheless you must launch XENO via the Slurm job scheduler, you may use this script as a template:

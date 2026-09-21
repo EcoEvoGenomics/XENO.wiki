@@ -143,99 +143,76 @@ This part of the pipeline produces the following outputs:
 - Concatenated unfiltered variant VCF (optional)
 - CSI index for any vcf produced. 
 
-## Step 3: Variant filtering
-
-The third workflow filters your VCF files to prepare them for downstream analysis. You need to provide the filtering flags you require in a text file via the main slurm script. See `examples/default_filters.txt` for formatting - the required format is a file with `vcftools` flags, so you have complete freedom to specify any combination of filtering flags accepted by `vcftools` (see the `vcftools` [documentation](https://vcftools.github.io/man_latest.html#SITE%20FILTERING%20OPTIONS)). The filters you specify will be applied to the unfiltered chromosome level VCFs. The filtered per-chromosome VCFs are then concatenated and normalised to yield filtered VCFs both per-chromosome and whole-genome. The pipeline automatically concatenates the per chromosome VCFs in the order specificed by the reference genome index and places all scaffolds at the end. The workflow finally outputs statistics on the filtered variants which can be incorporated in the multiQC reports in the next and final step. 
-
-It is worth noting that filtering is not a black-box/set-and-forget/run-once process! The filters you apply matter, and not only should you think carefully about them, you may very well need to produce datasets with different filters for different downstream analyses (see https://doi.org/10.1038/s41576-024-00738-6). For that reason, the pipeline has been built to make it easy to return to this step after you've produced the MultiQC report and inspected the quality statistics (below). To take an example, you may first run the pipeline through all steps, i.e. `yes` for all `trim_align_reads`, `call_variants`, `filter_variants` (and `phase_variants`) with default filters. Then you can switch off `trim_align_reads` and `call_variants` but re-run `filter_variants` (and, again, `phase_variants`) with different filtering settings (recall that all the settings you can change are exposed in the main SLURM script and you should not change anything elsewhere) in the same directory to produce a re-filtered dataset (**without changing anything else**). To do so, simply change the `filtering_label` variable (to give a new name to your refiltered data) and the relevant filtering settings. Your newly re-filtered dataset will be found in a correspondingly labelled directory under the filtered genotypes directory and the MultiQC report will be updated to show (all) the re-filtered dataset alongside the unfiltered data. You can do this as many times as you need until you are content your filters are appropriate!
-
-```mermaid
-flowchart TB
-   subgraph "Inputs and user parameters"
-   v5["Filtering settings"]
-   v0["Unfiltered chromosome VCFs"]
-   v4["Reference genome index"]
-   v14["Scaffold name"]
-   end
-   v1(["Filter VCF (vcftools, bcftools)"])
-   v3(["Get VCF stats (bcftools stats)"])
-   v6(["Collect genome-wide stats (bcftools plot-vcftstats)"])
-   v7(["Concatenate genome-wide VCF (bcftools concat, bcftools index)"])
-   v8(["Save filtering parameters to file"])
-   v0 --> v1
-   v1 --> v3
-   v3 --> v6
-   v1 --> v7
-   v5 --> v7
-   v5 --> v8
-   v5 --> v1
-   v8 --> v9
-   v4 --> v7
-   v14 --> v7
-   v7 --> v10
-   v7 --> v11
-   v6 --> v12
-   v1 --> v13
-   subgraph "Outputs per filters"
-   v9["vcftools_filters.tsv"]
-   v10["filtered_variants.vcf.gz"]
-   v11["filtered_variants.vcf.gz.csi"]
-   v12["filtered_variants.vchk"]
-   v13["chroms/"]
-   end
+## Compatible installation of Nextflow
+We have tested the following Conda environment with XENO:
+```yml
+name: Nextflow-25-04-6
+channels:
+  - bioconda
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1=main
+  - _openmp_mutex=5.1=1_gnu
+  - bzip2=1.0.8=h5eee18b_6
+  - c-ares=1.19.1=h5eee18b_0
+  - ca-certificates=2025.2.25=h06a4308_0
+  - cairo=1.16.0=he5ede1b_6
+  - coreutils=8.25=1
+  - curl=8.14.1=hcaaf1f2_0
+  - dbus=1.13.18=hb2f20db_0
+  - expat=2.7.1=h6a678d5_0
+  - fontconfig=2.14.1=h55d465d_3
+  - freetype=2.13.3=h4a9f257_0
+  - fribidi=1.0.10=h7b6447c_0
+  - glib=2.84.2=h6a678d5_0
+  - glib-tools=2.84.2=h6a678d5_0
+  - graphite2=1.3.14=h295c915_1
+  - harfbuzz=10.2.0=hdfddeaa_1
+  - icu=73.1=h6a678d5_0
+  - krb5=1.21.3=h8a1dbc1_1
+  - ld_impl_linux-64=2.40=h12ee557_0
+  - libcurl=8.14.1=h31d0fb7_0
+  - libedit=3.1.20230828=h5eee18b_0
+  - libev=4.33=h7f8727e_1
+  - libffi=3.4.4=h6a678d5_1
+  - libgcc=7.2.0=h69d50b8_2
+  - libgcc-ng=11.2.0=h1234567_1
+  - libglib=2.84.2=h37c7471_0
+  - libgomp=11.2.0=h1234567_1
+  - libiconv=1.16=h5eee18b_3
+  - libmpdec=4.0.0=h5eee18b_0
+  - libnghttp2=1.57.0=h2d74bed_0
+  - libpng=1.6.39=h5eee18b_0
+  - libssh2=1.11.1=h251f7ec_0
+  - libstdcxx-ng=11.2.0=h1234567_1
+  - libuuid=1.41.5=h5eee18b_0
+  - libxcb=1.17.0=h9b100fa_0
+  - libxml2=2.13.8=hfdd30dd_0
+  - lz4-c=1.9.4=h6a678d5_1
+  - ncurses=6.4=h6a678d5_0
+  - nextflow=25.04.6=h2a3209d_0
+  - openjdk=21.0.6=h38aa4c6_0
+  - openssl=3.0.17=h5eee18b_0
+  - pango=1.50.7=h668f713_2
+  - pcre2=10.42=hebb0a14_1
+  - pip=25.1=pyhc872135_2
+  - pixman=0.40.0=h7f8727e_1
+  - pthread-stubs=0.3=h0ce48e5_1
+  - python=3.13.5=h4612cfd_100_cp313
+  - python_abi=3.13=0_cp313
+  - readline=8.2=h5eee18b_0
+  - setuptools=78.1.1=py313h06a4308_0
+  - sqlite=3.50.2=hb25bd0a_1
+  - tk=8.6.14=h993c535_1
+  - tzdata=2025b=h04d1e81_0
+  - wheel=0.45.1=py313h06a4308_0
+  - xorg-libx11=1.8.12=h9b100fa_1
+  - xorg-libxau=1.0.12=h9b100fa_0
+  - xorg-libxdmcp=1.1.5=h9b100fa_0
+  - xorg-libxext=1.3.6=h9b100fa_0
+  - xorg-libxrender=0.9.12=h9b100fa_0
+  - xorg-xorgproto=2024.1=h5eee18b_1
+  - xz=5.6.4=h5eee18b_1
+  - zlib=1.2.13=h5eee18b_1
+  - zstd=1.5.6=hc292b87_0
 ```
-
-This part of the pipeline produces the following outputs:
-
-- Statistics on filtered variants
-- Per-chromosome filtered variant VCF plus one for scaffolds
-- Concatenated filtered variant vcf (optional)
-- CSI index for any vcf produced
-- A text file with the applied filters
-
-## Step 4: Variant phasing
-
-This final workflow allows you to phase the variants after filtering them, and will produce its output alongside your filtering output so that phased variants are always kept with the exact VCFs they were produced from.
-This step uses the software [SHAPEIT5](https://odelaneau.github.io/shapeit5/) - you can read its expansive documentation to learn more about how it works. Here, though, it is used with default settings apart from the optional
-use of a user-specified recombination map. **Note that if the recombination map directory does not contain recombination maps for your contigs (chromosomes), the pipeline will run SHAPEIT5 with the default recombination rate setting of 1cM/Mb across the genome.**
-
-```mermaid
-flowchart TB
-    subgraph "Input and user parameters"
-    v1["Window size"]
-    v9["Recombination maps"]
-    v0["Reference genome index"]
-    v7["Unphased index"]
-    v5["Unphased VCF"]
-    v2["Scaffold name"]
-    end
-    v3(["Define windows"])
-    v10(["Phase variants in windows (SHAPEIT5)"])
-    v11(["Ligate phased windows (SHAPEIT5)"])
-    v12(["Convert BCF to VCF (bcftools)"])
-    v0 --> v3
-    v1 --> v3
-    v2 --> v3
-    v2 --> v10
-    v3 --> v10
-    v5 --> v10
-    v7 --> v10
-    v9 --> v10
-    v10 --> v11
-    v11 --> v12
-    v11 --> v13
-    v12 --> v14
-    v11 --> v15
-    v12 --> v15
-   subgraph "Outputs"
-   v13(["Phased BCFs (per chromosome)"])
-   v14(["Phased VCFs (per chromosome)"])
-   v15(["BCF / VCF indices (per chromosome)"])
-   end
-```
-
-This part of the pipeline produces the following outputs:
-
-- Per-chromosome phased BCF
-- Per-chromosome phased VCF
-- CSI index for each BCF and VCF produced

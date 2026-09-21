@@ -135,7 +135,7 @@ flowchart TB
 ## Software dependencies
 Please refer to the [README](https://github.com/EcoEvoGenomics/XENO#citing-third-party-software) for a maintained list of software dependencies.
 
-## Compatible installation of Nextflow
+## Nextflow environment
 We have tested the following Conda environment with XENO:
 ```yml
 name: Nextflow-25-04-6
